@@ -29,6 +29,18 @@ const MESSAGES = [
   ["Your one-time password for login is 123456. It expires in 10 minutes.", "low"],
   ["Hey can you call me when you get a chance? 602-555-0199", "low"],
   ["Flash sale today only! 30% off everything. Unsubscribe here.", "low"],
+  ["Hello! Part time remote job, earn $500 per day. We will send you a check to buy your equipment from our vendor.", "high"],
+  // Spanish
+  ["Correos: Su paquete está retenido por dirección incompleta. Actualice sus datos en las próximas 24 horas: correos-envio.top/es", "high"],
+  ["AVISO FINAL: Tiene un peaje pendiente de $6.99. Pague ahora para evitar recargos: peaje-pago.xyz", "high"],
+  ["Hola mamá, este es mi nuevo número, se me rompió el teléfono. ¿Me puedes hacer una transferencia bancaria de 300€? No le digas a papá.", "high"],
+  ["Le habla el Seguro Social. Hay una orden de arresto en su contra. Pague con tarjetas de regalo de Google Play hoy mismo.", "high"],
+  ["Te envié un código por error, ¿me lo puedes reenviar? Es urgente", "high"],
+  ["Trabajo desde casa, gana $500 al día sin experiencia. Te enviaremos un cheque para comprar tu equipo.", "high"],
+  ["Tu código de verificación es 482913. No lo compartas con nadie.", "low"],
+  ["Llego 10 minutos tarde, guárdame un asiento.", "low"],
+  ["Recordatorio: su cita con el dentista es el jueves a las 2pm.", "low"],
+  ["¿Me pagas los $20 del almuerzo por Zelle?", "low"],
 ];
 for (const [t, want] of MESSAGES) {
   const r = A.analyzeText(t);

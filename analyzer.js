@@ -48,11 +48,43 @@
       /\b(dear (customer|user|client|member|valued|sir|madam|account holder)|hello (customer|user))\b/i],
     ["callnow", 2, "Pushes you to call a number in the message", "Look up the company's real number yourself instead of calling one given in an unexpected message.",
       /\b(call|contact|reach)\b.{0,30}(\+?1[\s.-]?)?\(?\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}/i],
+    ["fakecheck", 4, "Sends you a check to buy equipment or pass money on", "The fake check scam: the check bounces days later, after you've sent your own money on. No real employer works this way.",
+      /\b(send you a check|mail you a check|deposit the check|cash the check|mobile deposit)\b.{0,80}\b(buy|purchase|send|transfer|equipment|supplies|vendor|refund the difference)\b|\b(buy|purchase) (your )?(equipment|supplies|laptop) from (our|the|a) (vendor|supplier)\b/i],
     ["money", 2, "Asks you to send money", "Any unexpected request for money deserves a phone call to the person, on a number you already know.",
       /\b(send|transfer|lend|wire|pay)\b.{0,20}(£|\$|€|₹)\s?\d|\b(bank transfer|send (me )?money|transfer (the )?(money|funds))\b/i],
     ["remote", 5, "Asks you to install remote-access software", "Apps like AnyDesk or TeamViewer give a stranger full control of your device and bank logins.",
       /\b(anydesk|teamviewer|ultraviewer|logmein|rustdesk|screen ?connect|quick ?assist|remote access|share your screen)\b/i],
   ];
+
+
+  // Spanish patterns for the same rules (detection works whatever language the screen uses)
+  const W = src => new RegExp(`(?<![\\p{L}\\d])(?:${src})(?![\\p{L}\\d])`, "iu");
+  const RULES_ES = {
+    urgency: W("urgente|inmediatamente|de inmediato|en las próximas (?:24|48|12) horas|dentro de (?:24|48|12) horas|último aviso|aviso final|última oportunidad|hoy mismo|lo antes posible|vence hoy"),
+    suspend: W("(?:cuenta|tarjeta|acceso|servicio)[^.]{0,40}(?:suspendid[ao]|bloquead[ao]|desactivad[ao]|restringid[ao]|cancelad[ao]|congelad[ao])|(?:suspendid[ao]|bloquead[ao])[^.]{0,30}(?:cuenta|tarjeta)"),
+    giftcard: W("tarjetas? de regalo|tarjetas? (?:de )?(?:google play|itunes|steam|amazon)|bitcoin|criptomonedas?|cripto|usdt|western union|moneygram|cajero de bitcoin"),
+    p2p: W("(?:zelle|venmo|cash ?app|bizum)[^.]{0,60}(?:env[ií]a|enviar|pago|pagar|transferir|reembolso)|(?:env[ií]a|pagar|transfiere)[^.]{0,60}(?:zelle|venmo|cash ?app|bizum)"),
+    creds: W("código de verificación|código de seguridad|contraseña|clave de acceso|número de seguro social|número de cuenta|datos bancarios|datos de acceso|confirm[ea] (?:su|tu) identidad"),
+    "link-verify": W("(?:haga|haz) clic|pulse aquí|pulsa aquí|toque el enlace|toca el enlace|ingrese aquí|(?:verifique|verifica|actualice|actualiza|confirme|confirma|valide|valida|reactive|reactiva)[^.]{0,30}(?:cuenta|pago|datos|información|identidad|dirección)"),
+    package: W("(?:paquete|envío|pedido)[^.]{0,60}(?:retenido|en espera|no (?:se )?pudo (?:ser )?entregar|pendiente|devuelto|dirección incompleta|dirección incorrecta)|tarifa de reenvío|tasa de aduana"),
+    toll: W("(?:peaje|multa|infracción|estacionamiento)[^.]{0,40}(?:pendiente|impag[ao]|vencid[ao]|pagar|saldo)"),
+    gov: W("hacienda|agencia tributaria|seguro social|policía|guardia civil|juzgado|tribunal|orden de arresto|aduanas|inmigración|migración|dgt|sat"),
+    threat: W("arresto|detenid[ao]|orden de captura|demanda|acción legal|cárcel|deportación|deportad[ao]|recargos?|antecedentes penales"),
+    prize: W("(?:ha|has|usted ha) ganado|ganador|felicidades|felicitaciones|lotería|sorteo|herencia|reclam[ae] (?:su|tu) premio"),
+    job: W("trabajo desde casa|empleo remoto|(?:gana|ganar) \\$?\\s?\\d{3,}[^.]{0,20}(?:al día|por día|diarios|a la semana)|sin experiencia[^.]{0,40}(?:\\$|al día|por día)|le enviaremos un cheque|te enviaremos un cheque|comprar (?:su |tu )?equipo"),
+    family: W("hola (?:mamá|mami|papá|papi|abuela|abuelo)|este es mi (?:nuevo )?número|mi nuevo número|perdí mi (?:teléfono|celular|móvil)|se me rompió el (?:teléfono|celular|móvil)|estoy en la cárcel|necesito (?:una )?fianza|tuve un accidente"),
+    secret: W("no (?:le )?(?:digas|diga|cuentes|cuente|avises|avise)[^.]{0,25}(?:nadie|banco|familia|policía|mamá|papá)|mantenlo en secreto|que quede entre nosotros"),
+    techsupport: W("(?:virus|malware|hackead[ao]|comprometid[ao]|infectad[ao])[^.]{0,60}(?:llame|llama|contacte|contacta|soporte|técnico)"),
+    refund: W("(?:se le ha cobrado|se te ha cobrado|factura|suscripción renovada|renovación automática|reembolso)[^.]{0,80}(?:\\$|€|llame|llama|cancelar)"),
+    invest: W("rentabilidad garantizada|ganancias garantizadas|inversión sin riesgo|duplica(?:r)? (?:tu|su) dinero|\\d{2,3} ?% de (?:rentabilidad|ganancia)|plataforma de inversión|oportunidad de inversión"),
+    wrongnumber: W("perdón,? (?:número equivocado|me equivoqué de número)|(?:hola|buenas)[,!\\s]+(?:eres|es usted) [A-ZÁÉÍÓÚ][a-záéíóú]+\\?"),
+    romance: W("(?:mi amor|cariño|querida?|corazón)[^]{0,120}(?:dinero|enviar|pagar|boleto|visa|hospital|aduana)"),
+    generic: W("estimad[oa] cliente|estimad[oa] usuari[oa]|querid[oa] cliente"),
+    callnow: W("(?:llame|llama|comuníquese|contacte)[^.]{0,30}\\d{3}[\\s.-]\\d{3}[\\s.-]\\d{4}"),
+    money: W("(?:envíame|envía|mándame|manda|transfiere|transfiéreme|préstame)[^.]{0,20}(?:€|\\$|£)\\s?\\d|transferencia bancaria|envíame dinero|mándame dinero"),
+    fakecheck: W("(?:le|te) (?:enviaremos|mandaremos) un cheque|deposit[ae] el cheque|cobr[ae] el cheque[^.]{0,60}(?:compr|envi|transfer)"),
+    remote: W("acceso remoto|compart(?:ir|a|e) (?:su|tu) pantalla"),
+  };
 
   const SAFE_HINTS = [
     // softer signals that reduce false alarms on ordinary messages
@@ -113,14 +145,14 @@
     const regName = reg.split(".")[0];
     const tld = host.split(".").pop();
     const flags = [];
-    const add = (w, title, why) => flags.push({w, title, why});
+    const add = (id, w, title, why, vars = {}) => flags.push({id, w, title, why, vars});
 
-    if (/^\d{1,3}(\.\d{1,3}){3}$/.test(host) || host.startsWith("[")) add(4, "Link is a bare number address", "Real companies use names, not raw IP addresses.");
-    if (host.split(".").some(l => l.startsWith("xn--"))) add(4, "Link uses look-alike letters", "It contains international characters that can imitate a real name (for example a Cyrillic 'а' instead of 'a').");
-    if (url.username || /@/.test(text.replace(/^https?:\/\//i, "").split("/")[0])) add(4, "Link hides its real address with '@'", "Everything before the @ is ignored; the real site is after it.");
-    if (SHORTENERS.includes(reg) || SHORTENERS.includes(host)) add(2, "Shortened link", "You can't see where it really goes. Be careful, especially in unexpected messages.");
-    if (RISKY_TLDS.includes(tld)) add(2, `Ending ".${tld}" is common in scams`, "Cheap domain endings like this are used heavily for short-lived scam sites.");
-    if (/^http:\/\//i.test(text)) add(1, "Not a secure (https) link", "Real login and payment pages use https.");
+    if (/^\d{1,3}(\.\d{1,3}){3}$/.test(host) || host.startsWith("[")) add("ip", 4, "Link is a bare number address", "Real companies use names, not raw IP addresses.");
+    if (host.split(".").some(l => l.startsWith("xn--"))) add("punycode", 4, "Link uses look-alike letters", "It contains international characters that can imitate a real name (for example a Cyrillic 'а' instead of 'a').");
+    if (url.username || /@/.test(text.replace(/^https?:\/\//i, "").split("/")[0])) add("at", 4, "Link hides its real address with '@'", "Everything before the @ is ignored; the real site is after it.");
+    if (SHORTENERS.includes(reg) || SHORTENERS.includes(host)) add("short", 2, "Shortened link", "You can't see where it really goes. Be careful, especially in unexpected messages.");
+    if (RISKY_TLDS.includes(tld)) add("tld", 2, `Ending ".${tld}" is common in scams`, "Cheap domain endings like this are used heavily for short-lived scam sites.", {tld});
+    if (/^http:\/\//i.test(text)) add("http", 1, "Not a secure (https) link", "Real login and payment pages use https.");
 
     // brand impersonation: brand name in the address, but not the brand's real domain
     const hay = (host + url.pathname).toLowerCase().replace(/[^a-z0-9]/g, "");
@@ -142,12 +174,12 @@
         }
       }
     }
-    if (impersonates) add(5, `Pretends to be ${impersonates}`, `The real ${impersonates} sites are ${BRANDS[impersonates].join(", ")}. This link goes to ${reg} instead.`);
+    if (impersonates) add("brand", 5, `Pretends to be ${impersonates}`, `The real ${impersonates} sites are ${BRANDS[impersonates].join(", ")}. This link goes to ${reg} instead.`, {brand: impersonates, real: BRANDS[impersonates].join(", "), reg});
 
-    if ((host.replace(/xn--/g, "").match(/-/g) || []).length >= 3) add(1, "Lots of dashes in the address", "Long, dashed names like secure-login-verify-account are a common trick.");
-    if (host.split(".").length >= 5) add(1, "Very long address", "Extra parts before the real domain can hide where the link goes.");
+    if ((host.replace(/xn--/g, "").match(/-/g) || []).length >= 3) add("dashes", 1, "Lots of dashes in the address", "Long, dashed names like secure-login-verify-account are a common trick.");
+    if (host.split(".").length >= 5) add("long", 1, "Very long address", "Extra parts before the real domain can hide where the link goes.");
     if (/\b(login|signin|verify|update|secure|account|wallet|unlock|confirm|billing|payment)\b/i.test(host.replace(/[.-]/g, " ")) && !Object.keys(BRANDS).some(b => isOfficial(reg, b)))
-      add(1, "Login or payment words in the address", "Words like 'secure' or 'verify' in a site name are often there to look official.");
+      add("loginwords", 1, "Login or payment words in the address", "Words like 'secure' or 'verify' in a site name are often there to look official.");
 
     return {raw: text, host, reg, flags, score: flags.reduce((s, f) => s + f.w, 0), official: Object.keys(BRANDS).find(b => isOfficial(reg, b)) || null};
   }
@@ -165,12 +197,14 @@
   function analyzeText(text) {
     const t = String(text || "");
     const flags = [];
-    for (const [id, w, title, why, rx] of RULES) if (rx.test(t)) flags.push({id, w, title, why});
+    for (const [id, w, title, why, rx] of RULES) if (rx.test(t) || (RULES_ES[id] && RULES_ES[id].test(t))) flags.push({id, w, title, why});
     const drop = id => { const i = flags.findIndex(f => f.id === id); if (i >= 0) flags.splice(i, 1); };
     // a code being delivered to you is normal; someone asking you to share it is the danger
-    const delivered = /\b(your|the)\b.{0,30}\b(code|password|passcode|otp)\b.{0,15}\bis:?\s*[A-Z0-9-]{4,10}\b/i.test(t);
+    const delivered = /\b(your|the)\b.{0,30}\b(code|password|passcode|otp)\b.{0,15}\bis:?\s*[A-Z0-9-]{4,10}\b/i.test(t) ||
+      W("(?:tu|su|el) (?:código|clave|contraseña)[^.]{0,25}(?:es|:)\\s*[A-Z0-9-]{4,10}").test(t);
     const asks = /(?<!\b(?:don'?t|do not|never|not to)\s)\b(send|share|give|provide|tell|reply with|read (me|out)|forward)\b.{0,30}\b(code|password|pin|passcode|otp|details)\b/i.test(t) ||
-      /\b(code|password|passcode|otp)\b.{0,60}(?<!\b(?:don'?t|do not|never|not to)\s)\b(send|forward|text|share|read) (it|that|them)\b/i.test(t) || /\bsent (you )?(a|the|my) code (to you )?by mistake\b/i.test(t);
+      /\b(code|password|passcode|otp)\b.{0,60}(?<!\b(?:don'?t|do not|never|not to)\s)\b(send|forward|text|share|read) (it|that|them)\b/i.test(t) || /\bsent (you )?(a|the|my) code (to you )?by mistake\b/i.test(t) ||
+      W("(?<!no )(?<!nunca )(?:envíame|envíamelo|mándame|mándamelo|reenvíame|reenvíamelo|compárteme|dime|dígame|léeme|pásame)[^.]{0,30}(?:código|clave|contraseña|pin)|te (?:envié|mandé) un código por error|(?:código|clave)[^.]{0,60}(?<!no )(?:reenvíamelo|envíamelo|mándamelo|pásamelo)").test(t);
     if (asks) flags.push({id: "sharecode", w: 5, title: "Asks you to share a code or password",
       why: "Anyone asking you to read out or send back a code is trying to get into your account. 'I sent you a code by mistake' is a well-known trick.", });
     if (delivered && !asks) { drop("creds"); if (/\bexpires? in \d+ ?(min|minutes|mins)\b/i.test(t)) drop("urgency"); }
@@ -240,27 +274,27 @@
     }
 
     const findings = [];
-    const add = (kind, title, why) => findings.push({kind, title, why});
+    const add = (kind, title, why, id = kind, vars = {}) => findings.push({kind, title, why, id, vars});
     const src = (s.match(/DigitalSourceType[^>]{0,40}?(trainedAlgorithmicMedia|compositeWithTrainedAlgorithmicMedia|algorithmicMedia|compositeSynthetic|digitalCapture|digitalArt)/i) || [])[1] ||
                 (s.match(/digitalsourcetype\/(trainedAlgorithmicMedia|compositeWithTrainedAlgorithmicMedia|algorithmicMedia|compositeSynthetic|digitalCapture)/i) || [])[1];
     const gens = GENERATORS.filter(([, rx]) => rx.test(s)).map(([n]) => n);
     const c2pa = /c2pa|jumbf|contentauth/i.test(s);
     const editors = EDITORS.filter(([, rx]) => rx.test(s) || rx.test(exif.software || "")).map(([n]) => n);
 
-    if (src && /^trainedAlgorithmicMedia$|^algorithmicMedia$/i.test(src)) add("ai", "Labelled as made by AI", `The file's own metadata says its source is "${src}" (the industry label for AI-generated images).`);
-    else if (src && /composite/i.test(src)) add("ai", "Labelled as edited with AI", `The metadata says "${src}": part of the image was made or changed by AI.`);
-    if (gens.length) add("ai", `Mentions an AI image tool: ${gens.join(", ")}`, "The file contains the name or settings of an AI image generator.");
-    if (c2pa) add("cred", "Has Content Credentials (C2PA)", "This file carries a signed history of how it was made. Check it at contentcredentials.org/verify; this page can't verify the signature.");
-    if (exif.make || exif.model) add("camera", `Camera details: ${exif.model && exif.make && exif.model.toLowerCase().startsWith(exif.make.toLowerCase()) ? exif.model : [exif.make, exif.model].filter(Boolean).join(" ")}`, "A camera or phone recorded this. It's a good sign, but camera details can be copied or faked.");
-    if (src && /digitalCapture/i.test(src)) add("camera", "Labelled as a camera capture", "The metadata says it was captured by a camera.");
-    if (editors.length) add("edit", `Edited with ${editors.join(", ")}`, "Editing is normal (cropping, brightness) but means the image isn't straight from the camera.");
-    if (exif.date) add("info", `Date in file: ${exif.date}`, "When the camera or app says it was created. This can be wrong or changed.");
-    if (!findings.length) add("none", "No information inside this file", "Most social media and messaging apps strip this data, so this proves nothing either way.");
+    if (src && /^trainedAlgorithmicMedia$|^algorithmicMedia$/i.test(src)) add("ai", "Labelled as made by AI", `The file's own metadata says its source is "${src}" (the industry label for AI-generated images).`, "ai-label", {src});
+    else if (src && /composite/i.test(src)) add("ai", "Labelled as edited with AI", `The metadata says "${src}": part of the image was made or changed by AI.`, "ai-edit", {src});
+    if (gens.length) add("ai", `Mentions an AI image tool: ${gens.join(", ")}`, "The file contains the name or settings of an AI image generator.", "ai-tool", {tools: gens.join(", ")});
+    if (c2pa) add("cred", "Has Content Credentials (C2PA)", "This file carries a signed history of how it was made. Check it at contentcredentials.org/verify; this page can't verify the signature.", "c2pa");
+    if (exif.make || exif.model) add("camera", `Camera details: ${exif.model && exif.make && exif.model.toLowerCase().startsWith(exif.make.toLowerCase()) ? exif.model : [exif.make, exif.model].filter(Boolean).join(" ")}`, "A camera or phone recorded this. It's a good sign, but camera details can be copied or faked.", "camera", {name: exif.model && exif.make && exif.model.toLowerCase().startsWith(exif.make.toLowerCase()) ? exif.model : [exif.make, exif.model].filter(Boolean).join(" ")});
+    if (src && /digitalCapture/i.test(src)) add("camera", "Labelled as a camera capture", "The metadata says it was captured by a camera.", "capture");
+    if (editors.length) add("edit", `Edited with ${editors.join(", ")}`, "Editing is normal (cropping, brightness) but means the image isn't straight from the camera.", "edited", {editors: editors.join(", ")});
+    if (exif.date) add("info", `Date in file: ${exif.date}`, "When the camera or app says it was created. This can be wrong or changed.", "date", {date: exif.date});
+    if (!findings.length) add("none", "No information inside this file", "Most social media and messaging apps strip this data, so this proves nothing either way.", "none");
 
     const verdict = findings.some(f => f.kind === "ai") ? "ai" : findings.some(f => f.kind === "cred" || f.kind === "camera") ? "camera" : "unknown";
     return {type, name, size: bytes.length, findings, verdict, exif};
   }
 
-  const api = {analyzeText, analyzeImage, checkLink, findLinks, registrable, RULES};
+  const api = {analyzeText, analyzeImage, checkLink, findLinks, registrable, RULES, RULES_ES};
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.IsItReal = api;
 })(typeof window !== "undefined" ? window : globalThis);
