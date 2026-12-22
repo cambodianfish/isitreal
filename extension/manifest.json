@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Is it real? Scam & phishing checker",
+  "short_name": "Is it real?",
+  "version": "1.0.0",
+  "description": "Warns you before you open a look-alike or scam link, and checks any text, link or image for scam and AI red flags. Runs on your device.",
+  "permissions": ["contextMenus", "storage"],
+  "background": {"service_worker": "background.js"},
+  "action": {"default_title": "Open the Is it real? checker"},
+  "content_scripts": [{
+    "matches": ["http://*/*", "https://*/*"],
+    "js": ["analyzer.js", "i18n.js", "content.js"],
+    "run_at": "document_idle",
+    "all_frames": false
+  }],
+  "icons": {"16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png"}
+}

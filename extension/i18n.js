@@ -1,0 +1,117 @@
+// Is It Real: interface text. English is the default; add a language by adding a block.
+(function (root) {
+  "use strict";
+  const ES = {
+    // ---- page ----
+    ui: {
+      title: "¿Es <mark>real</mark>?",
+      intro: "Pega un mensaje, correo o enlace, o sube una foto. Verás las señales de alerta, adónde llevan los enlaces de verdad y qué hacer. Funciona en tu propio dispositivo: nada de lo que pegas se envía a ningún sitio, salvo que pidas una segunda opinión.",
+      tabMsg: "Mensaje o enlace", tabImg: "Imagen", checkA: "Revisar un",
+      pasteLabel: "Pega el mensaje, correo o enlace",
+      placeholder: "p. ej. Correos: Su paquete está retenido. Actualice su dirección en 24 horas: …",
+      tryEx: "Prueba un ejemplo:", ex0: "Paquete", ex1: "Multa de peaje", ex2: "\"Nuevo número\"", ex3: "Oferta de empleo", ex4: "Mensaje normal", clear: "Borrar",
+      dropTitle: "Elige o suelta una foto",
+      dropSub: "JPEG, PNG, WebP. Usa el archivo original si puedes: las capturas y las copias de redes sociales pierden sus etiquetas.",
+      dropAria: "Elegir o soltar una imagen", chooseAnother: "elegir otra", imgAlt: "Imagen que se está revisando",
+      startTitle: "Pega algo para revisar", startSub: "Los resultados aparecen aquí mientras escribes.",
+      startImgTitle: "Elige una foto para revisar", startImgSub: "Los resultados aparecen aquí.",
+      notImage: "Eso no es una imagen", notImageSub: "Elige una foto JPEG, PNG o WebP.",
+      high: ["Probablemente es una estafa", "Varias señales de alerta fuertes. No respondas, no toques enlaces ni pagues. Comprueba con la empresa o la persona por un canal en el que ya confíes."],
+      medium: ["Algunas señales de alerta", "Ten cuidado. Compruébalo por un canal oficial antes de hacer nada."],
+      low: ["No se encontraron señales comunes de estafa", "Eso no prueba que sea seguro. Si es inesperado o pide dinero o códigos, compruébalo igualmente."],
+      redFlags: "Señales de alerta", links: "Enlaces", goesTo: "Lleva en realidad a:", realOf: "una dirección real de",
+      noLinkProblems: "No se ven problemas en la dirección en sí.", nothing: "Nada coincide con los patrones de estafa que conoce este revisor.",
+      imgAi: ["Etiquetada como hecha o editada con IA", "El propio archivo dice que se usó IA. Trátala como si no fuera una foto real."],
+      imgCam: ["Tiene datos de cámara o Credenciales de Contenido", "Buena señal, pero las etiquetas se pueden copiar o falsificar. Comprueba de dónde viene."],
+      imgUnk: ["No se puede saber por el archivo", "Sin etiquetas de IA ni datos de cámara. Es normal en imágenes de redes sociales y no prueba nada."],
+      inside: "Qué hay dentro del archivo", whereFrom: "Comprueba de dónde viene",
+      tips: [
+        "Haz una búsqueda inversa de la imagen para encontrar copias anteriores o el original: <a href=\"https://tineye.com/\">TinEye</a> o <a href=\"https://lens.google/\">Google Lens</a>.",
+        "Las Credenciales de Contenido se pueden comprobar en <a href=\"https://contentcredentials.org/verify\">contentcredentials.org/verify</a>.",
+        "Fíjate en manos, textos, orejas, joyas, reflejos y fondos, aunque las imágenes de IA nuevas suelen pasar esta prueba.",
+        "¿Es una noticia? Mira si medios de confianza cuentan lo mismo."],
+      ask: "Pedir una segunda opinión a Claude",
+      askNote: "Esto envía lo que pegaste (o la imagen) a Claude. Si puedes, quita antes nombres, números de cuenta y direcciones.",
+      thinking: "Pensando…", rate: "Demasiadas solicitudes ahora. Inténtalo en un minuto.", notGranted: "Las segundas opiniones no están disponibles aquí.",
+      askFail: "No se pudo obtener una segunda opinión. Las comprobaciones de arriba siguen valiendo.",
+      beforeH: "Antes de hacer nada",
+      before: ["<b>No toques enlaces</b> ni llames a números de un mensaje inesperado. Abre la app de la empresa o escribe tú su web.",
+        "<b>Nunca compartas un código</b>, contraseña o PIN con quien te contacte.",
+        "<b>Cuelga y vuelve a llamar</b> a un número que ya conozcas, aunque parezca un familiar. Acordad una palabra clave familiar para emergencias.",
+        "<b>Tómate tu tiempo.</b> Los problemas reales pueden esperar 10 minutos mientras compruebas."],
+      paidH: "Si ya hiciste clic o pagaste",
+      paid: ["Llama ahora a tu banco o a la compañía de la tarjeta, al número de la tarjeta, y pide que detengan o reviertan el pago.",
+        "Cambia la contraseña que escribiste y activa la verificación en dos pasos.",
+        "¿Tarjeta de regalo? Contacta enseguida con la empresa de la tarjeta, con el recibo.",
+        "Cuéntaselo a alguien de confianza. Los estafadores suelen volver con ofertas de \"recuperación\", que también son estafas."],
+      reportH: "Denúncialo",
+      report: ["Reenvía los SMS de estafa al <b>7726</b> (SPAM) en EE. UU., Reino Unido y Canadá.",
+        "EE. UU.: <a href=\"https://reportfraud.ftc.gov/\">reportfraud.ftc.gov</a> (también en español)",
+        "España: <a href=\"https://www.incibe.es/linea-de-ayuda-en-ciberseguridad\">INCIBE, línea 017</a>",
+        "México: <a href=\"https://www.gob.mx/condusef\">CONDUSEF</a>",
+        "Reino Unido: <a href=\"https://www.actionfraud.police.uk/\">actionfraud.police.uk</a>"],
+      footer: "Cómo funciona: el revisor busca patrones comunes en estafas (prisa, pagos con tarjetas de regalo o cripto, peticiones de códigos, amenazas), revisa cada enlace en busca de nombres parecidos y marcas falsas, y lee las etiquetas ocultas en las imágenes (marcas de generadores de IA, Credenciales de Contenido, datos de cámara). No puede ver quién envió realmente un mensaje, y ninguna herramienta puede distinguir con fiabilidad una imagen de IA solo mirándola. Una puntuación baja no prueba que algo sea seguro: confía en tu criterio y compruébalo por un canal oficial. Los mensajes de ejemplo son inventados.",
+      lang: "Idioma",
+    },
+    // ---- message red flags ----
+    flags: {
+      urgency: ["Presión para actuar rápido", "Los estafadores te apuran para que no te detengas a comprobar."],
+      suspend: ["Amenaza de cerrar o bloquear una cuenta", "Las empresas reales casi nunca te bloquean por SMS; es un gancho clásico de phishing."],
+      giftcard: ["Pide tarjetas de regalo, cripto o giros", "Ningún organismo o empresa real cobra con tarjetas de regalo o cripto. Casi siempre es una estafa."],
+      p2p: ["Pide pagar por Zelle, Venmo, Cash App o Bizum", "Estos pagos son como efectivo: una vez enviados, es muy difícil recuperarlos."],
+      creds: ["Pide una contraseña, código o número de cuenta", "Nunca compartas un código, contraseña, PIN o número de cuenta completo. Las empresas reales no los piden por mensaje."],
+      "link-verify": ["Pide hacer clic en un enlace para verificar, actualizar o pagar", "Entra tú mismo en la web o la app de la empresa en lugar de tocar un enlace de un mensaje."],
+      package: ["Problema con un envío o tarifa de reenvío", "Los SMS falsos de \"tu paquete está retenido\" son de las estafas más comunes. Revisa el seguimiento en la web real de la empresa."],
+      toll: ["Peaje o multa impagada por SMS", "Las autopistas y los tribunales no exigen pagos con un enlace en un SMS."],
+      gov: ["Dice ser el gobierno, la policía o un tribunal", "Hacienda, la Seguridad Social o la policía no amenazan con arrestarte ni piden pagos por teléfono, SMS o correo."],
+      threat: ["Amenazas de arresto, demanda o multas", "El miedo es una herramienta. Los asuntos legales reales llegan por correo oficial, no en un SMS sorpresa pidiendo dinero."],
+      prize: ["Has ganado un premio, lotería o herencia", "Si no participaste, no ganaste. Las \"tasas\" para liberar el premio son la estafa."],
+      job: ["Oferta de trabajo demasiado fácil", "Los empleos falsos prometen mucho dinero por poco trabajo o contratan sin entrevista."],
+      fakecheck: ["Te envían un cheque para comprar equipo o pasar dinero", "La estafa del cheque falso: el cheque rebota días después, cuando ya enviaste tu propio dinero. Ningún empleador real trabaja así."],
+      family: ["Emergencia familiar o número nuevo", "Las estafas de \"Hola mamá, este es mi nuevo número\" se hacen pasar por familiares. Llama a la persona al número que ya tienes."],
+      secret: ["Te pide que lo mantengas en secreto", "Que te digan que no se lo cuentes a tu banco o familia es una señal de alerta grave."],
+      techsupport: ["Aviso falso de virus o soporte técnico", "Los avisos que dicen que tu equipo está infectado y que llames a un número son estafas."],
+      refund: ["Cargo o reembolso inesperado", "Las facturas falsas y los \"se le cobraron $499\" buscan que llames a un estafador para un \"reembolso\"."],
+      invest: ["Rentabilidad garantizada o enorme", "Nadie puede garantizar ganancias. Los \"mentores\" de cripto y los grupos de trading causan grandes pérdidas."],
+      wrongnumber: ["Saludo amistoso a un \"número equivocado\"", "Un mensaje simpático a la persona equivocada suele ser el inicio de una estafa romántica o de inversión."],
+      romance: ["Relación por internet que pide dinero", "Alguien a quien solo conoces en línea y te pide dinero, billetes o tasas sigue el patrón de la estafa romántica."],
+      generic: ["Saludo genérico", "Las empresas reales suelen usar tu nombre. Los mensajes de \"Estimado cliente\" se envían a miles."],
+      callnow: ["Te empuja a llamar a un número del mensaje", "Busca tú el número real de la empresa en lugar de llamar al que viene en un mensaje inesperado."],
+      money: ["Te pide que envíes dinero", "Cualquier petición inesperada de dinero merece una llamada a la persona, a un número que ya conozcas."],
+      remote: ["Pide instalar un programa de acceso remoto", "Apps como AnyDesk o TeamViewer dan a un desconocido el control total de tu dispositivo y de tu banca."],
+      sharecode: ["Pide que compartas un código o contraseña", "Quien te pide leer o reenviar un código intenta entrar en tu cuenta. \"Te envié un código por error\" es un truco muy conocido."],
+    },
+    // ---- link flags ----
+    links: {
+      ip: () => ["El enlace es una dirección numérica", "Las empresas reales usan nombres, no direcciones IP."],
+      punycode: () => ["El enlace usa letras que imitan a otras", "Contiene caracteres internacionales que pueden imitar un nombre real (por ejemplo una \"а\" cirílica en lugar de \"a\")."],
+      at: () => ["El enlace oculta su dirección real con \"@\"", "Todo lo que va antes de la @ se ignora; el sitio real está después."],
+      short: () => ["Enlace acortado", "No puedes ver adónde lleva. Ten cuidado, sobre todo en mensajes inesperados."],
+      tld: v => [`La terminación ".${v.tld}" es común en estafas`, "Las terminaciones baratas como esta se usan mucho para webs de estafa que duran poco."],
+      http: () => ["Enlace no seguro (sin https)", "Las páginas reales de acceso y pago usan https."],
+      brand: v => [`Se hace pasar por ${v.brand}`, `Las webs reales de ${v.brand} son ${v.real}. Este enlace lleva a ${v.reg}.`],
+      dashes: () => ["Muchos guiones en la dirección", "Los nombres largos con guiones como acceso-seguro-verificar-cuenta son un truco común."],
+      long: () => ["Dirección muy larga", "Las partes extra antes del dominio real pueden ocultar adónde lleva."],
+      loginwords: () => ["Palabras de acceso o pago en la dirección", "Palabras como \"secure\" o \"verify\" en el nombre suelen estar para parecer oficial."],
+    },
+    // ---- image findings ----
+    img: {
+      "ai-label": v => ["Etiquetada como hecha con IA", `Los metadatos del archivo dicen que su origen es "${v.src}" (la etiqueta del sector para imágenes generadas por IA).`],
+      "ai-edit": v => ["Etiquetada como editada con IA", `Los metadatos dicen "${v.src}": parte de la imagen se hizo o cambió con IA.`],
+      "ai-tool": v => [`Menciona una herramienta de IA: ${v.tools}`, "El archivo contiene el nombre o los ajustes de un generador de imágenes por IA."],
+      c2pa: () => ["Tiene Credenciales de Contenido (C2PA)", "Este archivo lleva un historial firmado de cómo se hizo. Compruébalo en contentcredentials.org/verify; esta página no puede verificar la firma."],
+      camera: v => [`Datos de cámara: ${v.name}`, "Una cámara o un móvil la grabó. Es buena señal, pero esos datos se pueden copiar o falsificar."],
+      capture: () => ["Etiquetada como captura de cámara", "Los metadatos dicen que la tomó una cámara."],
+      edited: v => [`Editada con ${v.editors}`, "Editar es normal (recortar, brillo), pero significa que no viene directa de la cámara."],
+      date: v => [`Fecha en el archivo: ${v.date}`, "Cuándo dice la cámara o la app que se creó. Puede ser incorrecta o haberse cambiado."],
+      none: () => ["No hay información dentro del archivo", "La mayoría de redes sociales y apps de mensajería borran estos datos, así que no prueba nada."],
+    },
+  };
+
+  const LANGS = {es: ES};
+  function flagText(lang, f) { const t = LANGS[lang]?.flags?.[f.id]; return t ? {title: t[0], why: t[1]} : {title: f.title, why: f.why}; }
+  function linkText(lang, f) { const t = LANGS[lang]?.links?.[f.id]; if (!t) return {title: f.title, why: f.why}; const [title, why] = t(f.vars || {}); return {title, why}; }
+  function imgText(lang, f) { const t = LANGS[lang]?.img?.[f.id]; if (!t) return {title: f.title, why: f.why}; const [title, why] = t(f.vars || {}); return {title, why}; }
+  const api = {LANGS, flagText, linkText, imgText};
+  if (typeof module !== "undefined" && module.exports) module.exports = api; else root.IsItRealI18n = api;
+})(typeof window !== "undefined" ? window : globalThis);

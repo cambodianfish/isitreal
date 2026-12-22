@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is it real?</title>
+<meta name="claude:search" content="A free checker for scams, phishing and AI-made images. Paste a text message, email or link, or drop in a photo, and it highlights red flags, shows where links really go, reads the image's hidden labels and Content Credentials, and says what to do next. Runs on your own device; optional second opinion from Claude. Works in English and Spanish. Also known as a scam detector, phishing link checker, deepfake or AI image checker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1012);--panel:light-dark(#f4f4f1,#1a1b1e);--ink:light-dark(#121417,#eef0f2);--mu:light-dark(#5d6168,#a3a8b0);--ln:light-dark(#dedfdb,#2c2e33);--hl:light-dark(#ffe14d,#8a7300);--hi:#d0342c;--med:#d98a00;--low:#2f8f4e;--btn:light-dark(#121417,#eef0f2);--btnink:light-dark(#fff,#121417)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Familjen Grotesk",Inter,system-ui,sans-serif}
+.band{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+header{padding-top:28px;padding-bottom:8px;max-width:1240px;margin:0 auto}
+h1{font-size:clamp(36px,6vw,52px);line-height:1.05;margin:0}
+h1 mark{background:var(--hl);color:inherit;padding:0 .12em}
+header p{margin:8px 0 0;color:var(--mu);max-width:62ch}
+main{max-width:1240px;margin:0 auto;display:grid;gap:22px;grid-template-columns:minmax(0,1fr);padding-top:18px;padding-bottom:28px}
+@media(min-width:900px){main{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.tabs{display:flex;gap:6px;margin-bottom:10px}
+.tabs button{flex:0 0 auto}
+button{font:inherit;font-weight:600;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--ln);background:var(--bg);color:var(--ink);cursor:pointer}
+button[aria-pressed=true],button.primary{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
+button:focus-visible,textarea:focus-visible,a:focus-visible,.drop:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+textarea{width:100%;min-height:230px;font:inherit;font-size:16px;padding:14px;border:2px solid var(--ink);border-radius:14px;background:var(--bg);color:var(--ink);resize:vertical}
+.drop{display:grid;place-items:center;text-align:center;min-height:230px;border:2px dashed var(--ink);border-radius:14px;padding:18px;cursor:pointer;background:var(--panel)}
+.drop img{max-width:100%;max-height:260px;border-radius:8px}
+.ex{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.ex button{min-height:38px;padding:4px 12px;font-size:14px}
+.result{background:var(--panel);border-radius:16px;padding:20px}
+.verdict{border-radius:12px;padding:16px 18px;color:#fff;background:#6b7078}
+.verdict.high{background:var(--hi)}.verdict.medium{background:var(--med)}.verdict.low{background:var(--low)}
+.verdict .big{font-size:clamp(28px,4.4vw,40px);line-height:1.05;font-weight:700;display:block}
+.verdict p{margin:6px 0 0}
+.meter{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:12px}
+.meter span{height:8px;border-radius:4px;background:#fff4}
+.meter span.on{background:#fff}
+h2{font-size:22px;margin:22px 0 8px}
+.flag{padding:10px 0;border-bottom:1px solid var(--ln)}
+.flag b{display:block}
+.flag span{color:var(--mu);font-size:15px}
+.w{display:inline-block;min-width:1.6em;text-align:center;font-size:13px;font-weight:700;border-radius:6px;color:#fff;margin-right:8px;padding:0 4px}
+.link{background:var(--bg);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;margin:8px 0}
+.link code{font-size:14px;color:var(--mu)}
+.goes{margin:4px 0}
+.goes mark{background:var(--hl);color:inherit;font-weight:700;padding:0 4px;border-radius:3px;overflow-wrap:anywhere}
+ol,ul{padding-left:1.25em}li{margin:5px 0}
+.mu{color:var(--mu)}
+.second{margin-top:18px;border-top:1px solid var(--ln);padding-top:14px}
+.answer{white-space:pre-wrap;background:var(--bg);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;margin-top:10px}
+.lower{max-width:1240px;margin:0 auto;display:grid;gap:22px;grid-template-columns:minmax(0,1fr);padding-bottom:36px}
+@media(min-width:900px){.lower{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.langs{float:right;display:flex;gap:6px}.langs button{min-height:38px;padding:4px 12px;font-size:14px}
+.lower section{border-top:4px solid var(--ink);padding-top:12px}
+.lower h2{margin-top:4px}
+footer{max-width:1240px;margin:0 auto;padding-bottom:36px;font-size:14px;color:var(--mu)}
+code{overflow-wrap:anywhere}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="langs" role="group" aria-label="Language" id="langs"><button type="button" data-lang="en" aria-pressed="true">English</button><button type="button" data-lang="es" aria-pressed="false">Español</button></div>
+  <h1 data-i18n="title">Is it <mark>real</mark>?</h1>
+  <p data-i18n="intro">Paste a text, email or link, or drop in a photo. You'll see the red flags, where links really go, and what to do. It runs on your own device: nothing you paste is sent anywhere unless you ask for a second opinion.</p>
+</header>
+
+<main class="band">
+  <section aria-label="What to check">
+    <div class="tabs" role="group" aria-label="Check a" data-i18n-aria="checkA">
+      <button id="tab-msg" type="button" aria-pressed="true" data-i18n="tabMsg">Message or link</button>
+      <button id="tab-img" type="button" aria-pressed="false" data-i18n="tabImg">Image</button>
+    </div>
+    <div id="pane-msg">
+      <label for="msg" class="mu" style="font-size:14px" data-i18n="pasteLabel">Paste the message, email or link</label>
+      <textarea id="msg" data-i18n-ph="placeholder" placeholder="e.g. USPS: Your package is on hold. Update your address within 24 hours: …"></textarea>
+      <div class="ex"><span class="mu" style="font-size:14px" data-i18n="tryEx">Try an example:</span>
+        <button type="button" data-ex="0" data-i18n="ex0">Package text</button>
+        <button type="button" data-ex="1" data-i18n="ex1">Toll fine</button>
+        <button type="button" data-ex="2" data-i18n="ex2">"New number"</button>
+        <button type="button" data-ex="3" data-i18n="ex3">Job offer</button>
+        <button type="button" data-ex="4" data-i18n="ex4">Normal text</button>
+        <button type="button" id="clear" data-i18n="clear">Clear</button>
+      </div>
+    </div>
+    <div id="pane-img" hidden>
+      <div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose or drop an image" data-i18n-aria="dropAria">
+        <div id="drop-inner"><b data-i18n="dropTitle">Choose or drop a photo</b><br><span class="mu" data-i18n="dropSub">JPEG, PNG, WebP. Use the original file if you can; screenshots and social media copies lose their labels.</span></div>
+      </div>
+      <input id="file" type="file" accept="image/*" hidden>
+    </div>
+  </section>
+
+  <section class="result" aria-live="polite" id="result">
+    <div class="verdict" id="verdict"><span class="big" id="v-title">Paste something to check</span><p id="v-sub">Results appear here as you type.</p>
+      <div class="meter" aria-hidden="true"><span></span><span></span><span></span></div></div>
+    <div id="details"></div>
+    <div class="second" id="second" hidden>
+      <button class="primary" id="ask" type="button" data-i18n="ask">Get a second opinion from Claude</button>
+      <p class="mu" style="font-size:14px;margin:6px 0 0" data-i18n="askNote">This sends what you pasted (or the image) to Claude. Remove names, account numbers and addresses first if you can.</p>
+      <div class="answer" id="answer" hidden></div>
+    </div>
+  </section>
+</main>
+
+<div class="lower band">
+  <section>
+    <h2 data-i18n="beforeH">Before you do anything</h2>
+    <ul data-i18n-list="before">
+      <li><b>Don't tap links</b> or call numbers in an unexpected message. Open the company's app, or type its website yourself.</li>
+      <li><b>Never share a code</b>, password or PIN with anyone who contacts you.</li>
+      <li><b>Hang up and call back</b> on a number you already know, even if it sounds like family. Agree a family safe word for emergencies.</li>
+      <li><b>Slow down.</b> Real problems can wait 10 minutes while you check.</li>
+    </ul>
+  </section>
+  <section>
+    <h2 data-i18n="paidH">If you already clicked or paid</h2>
+    <ol data-i18n-list="paid">
+      <li>Call your bank or card company now, using the number on your card, and ask them to stop or reverse the payment.</li>
+      <li>Change the password you typed in, and turn on two-step sign-in.</li>
+      <li>Gift card? Contact the card's company with the receipt right away.</li>
+      <li>Let someone you trust know. Scammers often come back with "recovery" offers, which are scams too.</li>
+    </ol>
+  </section>
+  <section>
+    <h2 data-i18n="reportH">Report it</h2>
+    <ul data-i18n-list="report">
+      <li>Forward scam texts to <b>7726</b> (spells SPAM) in the US, UK and Canada.</li>
+      <li>US: <a href="https://reportfraud.ftc.gov/">reportfraud.ftc.gov</a></li>
+      <li>UK: <a href="https://www.actionfraud.police.uk/">actionfraud.police.uk</a></li>
+      <li>Canada: <a href="https://antifraudcentre-centreantifraude.ca/">antifraudcentre-centreantifraude.ca</a></li>
+      <li>Australia: <a href="https://www.scamwatch.gov.au/">scamwatch.gov.au</a></li>
+    </ul>
+  </section>
+</div>
+
+<footer class="band" data-i18n="footer">
+  How it works: the checker looks for patterns common in scams (pressure, payment by gift card or crypto, requests for codes, threats), checks every link for look-alike spellings and fake brand names, and reads labels hidden inside images (AI-generator tags, Content Credentials, camera details). It can't see who really sent a message, and no tool can reliably tell an AI image just by looking at it. A low score doesn't prove something is safe; trust your judgement and check through an official channel. Example messages are made up.
+</footer>
+
+<script src="analyzer.js"></script>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
