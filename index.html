@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Is it real?</title>
-<meta name="claude:search" content="A free checker for scams, phishing and AI-made images. Paste a text message, email or link, or drop in a photo, and it highlights red flags, shows where links really go, reads the image's hidden labels and Content Credentials, and says what to do next. Runs on your own device; optional second opinion from Claude. Works in English and Spanish. Also known as a scam detector, phishing link checker, deepfake or AI image checker.">
+<meta name="claude:search" content="A free checker for scams, phishing and AI-made images. Paste a text message, email or link, or drop in a photo, and it highlights red flags, shows where links really go, reads the image's hidden labels and Content Credentials, and says what to do next. Runs on your own device; optional second opinion from Claude. Works in English, Spanish, Portuguese, French and Chinese. Also known as a scam detector, phishing link checker, deepfake or AI image checker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -53,7 +53,7 @@ ol,ul{padding-left:1.25em}li{margin:5px 0}
 .answer{white-space:pre-wrap;background:var(--bg);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;margin-top:10px}
 .lower{max-width:1240px;margin:0 auto;display:grid;gap:22px;grid-template-columns:minmax(0,1fr);padding-bottom:36px}
 @media(min-width:900px){.lower{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.langs{float:right;display:flex;gap:6px}.langs button{min-height:38px;padding:4px 12px;font-size:14px}
+.langs{float:right;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;max-width:100%}.langs button{min-height:38px;padding:4px 12px;font-size:14px}
 .lower section{border-top:4px solid var(--ink);padding-top:12px}
 .lower h2{margin-top:4px}
 footer{max-width:1240px;margin:0 auto;padding-bottom:36px;font-size:14px;color:var(--mu)}
@@ -63,7 +63,7 @@ code{overflow-wrap:anywhere}
 </head>
 <body>
 <header class="band">
-  <div class="langs" role="group" aria-label="Language" id="langs"><button type="button" data-lang="en" aria-pressed="true">English</button><button type="button" data-lang="es" aria-pressed="false">Español</button></div>
+  <div class="langs" role="group" aria-label="Language" id="langs"><button type="button" data-lang="en" aria-pressed="true">English</button><button type="button" data-lang="es" aria-pressed="false">Español</button><button type="button" data-lang="pt" aria-pressed="false" lang="pt">Português</button><button type="button" data-lang="fr" aria-pressed="false" lang="fr">Français</button><button type="button" data-lang="zh" aria-pressed="false" lang="zh">中文</button></div>
   <h1 data-i18n="title">Is it <mark>real</mark>?</h1>
   <p data-i18n="intro">Paste a text, email or link, or drop in a photo. You'll see the red flags, where links really go, and what to do. It runs on your own device: nothing you paste is sent anywhere unless you ask for a second opinion.</p>
 </header>
@@ -143,6 +143,9 @@ code{overflow-wrap:anywhere}
 
 <script src="analyzer.js"></script>
 <script src="i18n.js"></script>
+<script src="lang/pt.js"></script>
+<script src="lang/fr.js"></script>
+<script src="lang/zh.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

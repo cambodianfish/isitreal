@@ -3,11 +3,11 @@
   "use strict";
   const A = window.IsItReal, I = window.IsItRealI18n;
   if (!A) return;
-  const es = (navigator.language || "").toLowerCase().startsWith("es");
-  const lang = es ? "es" : "en";
-  const S = es
-    ? {title: "Cuidado: este enlace puede ser una estafa", goes: "Lleva en realidad a:", back: "Volver (seguro)", open: "Abrir de todos modos", more: "Revisar en detalle"}
-    : {title: "Careful: this link may be a scam", goes: "It really goes to:", back: "Go back (safe)", open: "Open anyway", more: "Check in detail"};
+  const EN = {title: "Careful: this link may be a scam", goes: "It really goes to:", back: "Go back (safe)", open: "Open anyway", more: "Check in detail"};
+  const ES = {title: "Cuidado: este enlace puede ser una estafa", goes: "Lleva en realidad a:", back: "Volver (seguro)", open: "Abrir de todos modos", more: "Revisar en detalle"};
+  const nav = (navigator.languages || [navigator.language || ""]).map(x => x.toLowerCase().slice(0, 2));
+  const lang = nav.find(x => x === "en" || x === "es" || I?.LANGS?.[x]?.ext) || "en";
+  const S = lang === "es" ? ES : I?.LANGS?.[lang]?.ext || EN;
   const THRESHOLD = 4;          // only strong signs: look-alike, fake brand, IP, @ tricks
   const allowed = new Set();
 

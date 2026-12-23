@@ -1,6 +1,6 @@
 # Is it real? / ¿Es real?
 
-A free, private checker for scams, phishing and AI-made images, in English and Spanish.
+A free, private checker for scams, phishing and AI-made images, in English, Spanish, Portuguese, French and Chinese.
 
 **Use it:** https://cambodianfish.github.io/isitreal/
 
@@ -37,8 +37,14 @@ After changing shared files, run `./build-extension.sh` to copy them in and make
 
 ## Languages
 
-English and Spanish (interface, explanations and scam patterns). To add a language, add a
-block to `i18n.js` and patterns to `RULES_ES`-style tables in `analyzer.js`.
+English, Spanish, Portuguese, French and Chinese (Simplified; scam patterns also match
+Traditional). Each covers the interface, the explanations, the scam patterns and local places to
+report scams. The page picks the browser's language and remembers the choice.
+
+To add a language: copy `lang/fr.js` to `lang/<code>.js` and translate it, add scam patterns as a
+`RULES_<CODE>` table in `analyzer.js` (and to `RULES_INTL`), add a button and a script tag in
+`index.html`, and add the file to `extension/manifest.json`. `node test/test.js` checks that the
+new pack has every text.
 
 ## Limits
 

@@ -41,6 +41,33 @@ const MESSAGES = [
   ["Llego 10 minutos tarde, guárdame un asiento.", "low"],
   ["Recordatorio: su cita con el dentista es el jueves a las 2pm.", "low"],
   ["¿Me pagas los $20 del almuerzo por Zelle?", "low"],
+  // Portuguese
+  ["Correios: Sua encomenda está retida por endereço incompleto. Pague a taxa de reentrega em até 24 horas: correios-rastreio.top/pt", "high"],
+  ["Oi mãe, esse é meu número novo, meu celular quebrou. Me manda um pix de R$ 900? Não conte pro pai.", "high"],
+  ["Receita Federal: seu CPF está irregular e será bloqueado. Regularize seus dados agora para evitar processo judicial: gov-receita.xyz", "high"],
+  ["Te mandei um código por engano, pode me passar o código? É urgente", "high"],
+  ["Trabalho remoto: ganhe R$ 500 por dia curtindo vídeos, sem experiência. Comissão por tarefa.", "high"],
+  ["Seu código de verificação é 482913. Não compartilhe com ninguém.", "low"],
+  ["Chego em 10 minutos, guarda um lugar pra mim?", "low"],
+  ["Me paga os R$ 20 do almoço no pix depois?", "low"],
+  // French
+  ["La Poste : votre colis est en attente, adresse incomplète. Réglez les frais de réexpédition sous 24h : laposte-suivi.top/fr", "high"],
+  ["Coucou maman, c'est mon nouveau numéro, mon téléphone est cassé. Tu peux m'envoyer 400 € par virement ? N'en parle pas à papa.", "high"],
+  ["ANTAI : vous avez une amende impayée. Dernier avis avant majoration. Cliquez ici pour payer : antai-paiement.xyz", "high"],
+  ["Ameli : votre carte Vitale expire. Confirmez votre identité et vos coordonnées bancaires : ameli-renouvellement.click", "high"],
+  ["Je t'ai envoyé un code par erreur, tu peux me le renvoyer ? C'est urgent", "high"],
+  ["Votre code de vérification est 482913. Ne le communiquez à personne.", "low"],
+  ["J'arrive dans 10 minutes, tu me gardes une place ?", "low"],
+  ["Rappel : votre rendez-vous chez le dentiste est jeudi à 14h.", "low"],
+  // Chinese
+  ["【快递通知】您的包裹因地址不全无法派送，请在24小时内点击链接更新地址：sf-express-help.top", "high"],
+  ["这里是公安局，您的身份证涉嫌洗钱，已被立案调查。请立即将资金转入安全账户，不要告诉任何人。", "high"],
+  ["妈，这是我的新号码，手机坏了。先给我转3000元，别告诉爸。", "high"],
+  ["兼职刷单，日赚500，做任务返佣金，在家就能做。", "high"],
+  ["不好意思，验证码发错了，能发给我吗？", "high"],
+  ["您的验证码为482913，5分钟内有效，请勿泄露给他人。", "low"],
+  ["我晚到十分钟，帮我占个座位。", "low"],
+  ["明天下午三点开会，别忘了。", "low"],
 ];
 for (const [t, want] of MESSAGES) {
   const r = A.analyzeText(t);
@@ -72,6 +99,26 @@ for (const [f, want] of IMGS) {
   const buf = fs.readFileSync(path.join(__dirname, f));
   const r = A.analyzeImage(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.length), f);
   check(`image ${f}`, r.verdict === want, `-> ${r.type} ${r.verdict}: ${r.findings.map(x => x.title).join(" | ")}`);
+}
+
+// every language pack has every piece of text, and every rule has a translation
+const I18N = require("../i18n.js");
+for (const f of fs.readdirSync(path.join(__dirname, "..", "lang"))) require(path.join(__dirname, "..", "lang", f));
+const ES = I18N.LANGS.es;
+const ruleIds = [...A.RULES.map(r => r[0]), "sharecode"];
+for (const [code, L] of Object.entries(I18N.LANGS)) {
+  const missing = [];
+  for (const part of ["ui", "links", "img"]) for (const k of Object.keys(ES[part])) if (!(L[part] && k in L[part])) missing.push(part + "." + k);
+  for (const k of ruleIds) if (!(L.flags && L.flags[k])) missing.push("flags." + k);
+  for (const k of ["links", "img"]) for (const [id, fn] of Object.entries(L[k] || {})) { const out = fn({tld: "top", brand: "PayPal", real: "paypal.com", reg: "x.top", src: "s", tools: "t", name: "n", editors: "e", date: "d"}); if (!Array.isArray(out) || out.length !== 2 || out.some(x => !x)) missing.push(k + "." + id + "()"); }
+  for (const k of ["before", "paid", "report", "tips"]) if (L.ui && ES.ui[k] && (!Array.isArray(L.ui[k]) || !L.ui[k].length)) missing.push("ui." + k + "[]");
+  if (code !== "es") { if (!L.ext || !L.ext.title || !L.ext.more) missing.push("ext"); if (!L.examples || L.examples.length !== 5) missing.push("examples"); }
+  check(`language pack ${code}`, !missing.length, missing.length ? "missing: " + missing.join(", ") : `${Object.keys(L.ui).length} texts`);
+}
+// each language's own examples land where the page says they will
+for (const [code, L] of Object.entries(I18N.LANGS)) if (L.examples) {
+  const lv = L.examples.map(t => A.analyzeText(t).level);
+  check(`examples ${code}`, lv[0] === "high" && lv[1] === "high" && lv[2] === "high" && lv[3] !== "low" && lv[4] === "low", lv.join(","));
 }
 
 console.log(fail ? `\n${fail} FAILED` : "\nall passed");

@@ -86,6 +86,93 @@
     remote: W("acceso remoto|compart(?:ir|a|e) (?:su|tu) pantalla"),
   };
 
+  // Portuguese (Brazil and Portugal)
+  const RULES_PT = {
+    urgency: W("urgente|imediatamente|nas próximas (?:24|48|12) horas|em até (?:24|48|12) horas|último aviso|aviso final|última chance|última oportunidade|hoje mesmo|o quanto antes|vence hoje"),
+    suspend: W("(?:conta|cartão|acesso|serviço|cpf)[^.]{0,40}(?:suspens[ao]|bloquead[ao]|desativad[ao]|restrit[ao]|cancelad[ao]|irregular)|(?:suspens[ao]|bloquead[ao])[^.]{0,30}(?:conta|cartão)"),
+    giftcard: W("cartões? (?:de )?presente|gift ?card|cartões? (?:google play|itunes|steam)|bitcoin|criptomoedas?|cripto|usdt|western union|moneygram"),
+    p2p: W("pix[^.]{0,60}(?:envi|pag|transfer|chave)|(?:envi[ae]|fa[çz]a|pague|transfira)[^.]{0,40}(?:um )?pix|chave pix|(?:zelle|venmo|mb way)[^.]{0,60}(?:envi|pag|transfer)"),
+    creds: W("código de verificação|código de segurança|senha|número do cartão|dados bancários|dados de acesso|token|confirm[ea] (?:sua|seus) (?:identidade|dados)"),
+    "link-verify": W("clique (?:aqui|no link)|toque no link|acesse o link|acesse agora|(?:verifique|atualize|confirme|regularize|valide|reative)[^.]{0,30}(?:conta|pagamento|dados|cadastro|identidade|endereço)"),
+    package: W("(?:encomenda|pacote|pedido|objeto|entrega)[^.]{0,60}(?:retid[ao]|aguardando|não (?:pôde|foi possível) (?:ser )?entregue|pendente|devolvid[ao]|endereço incompleto|taxa)|taxa de reentrega|taxa alfandegária|taxa de importação"),
+    toll: W("(?:pedágio|multa|infração|portagem)[^.]{0,40}(?:pendente|em aberto|vencid[ao]|pagar|débito)"),
+    gov: W("receita federal|detran|polícia federal|polícia|tribunal|justiça federal|inss|gov\\.br|serasa|finanças|autoridade tributária|alfândega"),
+    threat: W("prisão|mandado de prisão|processo judicial|ação judicial|bloqueio judicial|nome sujo|multa de|cadeia|deportação|antecedentes criminais"),
+    prize: W("(?:você|voce) (?:ganhou|foi sorteado)|ganhador|parabéns[^.]{0,40}(?:selecionad|sortead|ganh)|sorteio|loteria|herança|resgate (?:seu|o) prêmio"),
+    job: W("trabalho em casa|trabalho remoto|ganhe r?\\$?\\s?\\d{3,}[^.]{0,20}(?:por dia|ao dia|por semana)|sem experiência[^.]{0,40}(?:r\\$|por dia)|curtir vídeos|avaliar produtos[^.]{0,40}(?:ganh|comiss)|tarefas?[^.]{0,40}comissão"),
+    family: W("oi (?:mãe|mae|pai|vó|vô|filh[oa])|esse é meu (?:novo )?número|este é o meu (?:novo )?número|meu número novo|troquei de número|perdi (?:meu|o) celular|meu celular (?:quebrou|caiu)|sofri um acidente"),
+    secret: W("não (?:conte|fale|diga)[^.]{0,25}(?:ninguém|banco|família|polícia|mãe|pai)|é segredo|fica entre nós"),
+    techsupport: W("(?:vírus|malware|hackead[ao]|invadid[ao]|infectad[ao])[^.]{0,60}(?:ligue|contate|suporte|técnico)"),
+    refund: W("(?:compra aprovada|cobrança de|foi cobrado|fatura|assinatura renovada|reembolso|estorno)[^.]{0,80}(?:r\\$|\\$|€|ligue|cancelar)"),
+    invest: W("rendimento garantido|lucro garantido|retorno garantido|investimento sem risco|dobr(?:e|ar) (?:seu|o) dinheiro|\\d{2,3} ?% (?:de lucro|ao dia|ao mês)|plataforma de investimento|oportunidade de investimento"),
+    wrongnumber: W("desculpe,? (?:número errado|foi engano)|(?:oi|olá)[,!\\s]+(?:é|você é) (?:a |o )?[A-ZÁÉÍÓÚ][a-záéíóú]+\\?"),
+    romance: W("(?:meu amor|querid[oa]|amor da minha vida)[^]{0,120}(?:dinheiro|enviar|pagar|passagem|visto|hospital|alfândega)"),
+    generic: W("prezad[oa] cliente|caro cliente|car[oa] usuári[oa]"),
+    callnow: W("(?:ligue|entre em contato|contate)[^.]{0,30}(?:0800|\\(?\\d{2}\\)?)[\\s.-]?\\d{4,5}[\\s.-]?\\d{4}"),
+    money: W("(?:me (?:envia|manda|empresta|transfere)|envie|mande|transfira)[^.]{0,20}(?:r\\$|€|\\$)\\s?\\d|transferência bancária|me manda dinheiro|preciso de dinheiro"),
+    fakecheck: W("(?:enviaremos|mandaremos) um cheque|deposite o cheque"),
+    remote: W("acesso remoto|compartilh(?:e|ar) (?:sua|a) tela|partilh(?:e|ar) o ecrã"),
+  };
+
+  // French
+  const RULES_FR = {
+    urgency: W("urgent|immédiatement|sous (?:24|48|12) ?h(?:eures)?|dans les (?:24|48|12) (?:prochaines )?heures|dernier avis|dernier rappel|avis final|dernière chance|aujourd'hui seulement|dès que possible|expire aujourd'hui"),
+    suspend: W("(?:compte|carte|accès|service|abonnement)[^.]{0,40}(?:suspendu|bloqué|désactivé|restreint|résilié|gelé)e?s?|(?:suspendu|bloqué)e?[^.]{0,30}(?:compte|carte)"),
+    giftcard: W("cartes? cadeaux?|carte (?:google play|itunes|steam|amazon)|coupons? (?:pcs|neosurf|transcash)|pcs mastercard|neosurf|transcash|bitcoin|crypto(?:monnaie)?s?|usdt|western union|moneygram|mandat cash"),
+    p2p: W("(?:paylib|wero|lydia|zelle|venmo|interac)[^.]{0,60}(?:envo|pai|virement|transf)|virement instantané"),
+    creds: W("code de (?:vérification|sécurité|confirmation)|mot de passe|identifiants?|numéro de carte|coordonnées bancaires|rib|cryptogramme|confirme[zr] (?:votre|ton) identité"),
+    "link-verify": W("cliquez (?:ici|sur le lien)|clique ici|appuyez sur le lien|(?:vérifie[zr]|mette[zr] à jour|confirme[zr]|valide[zr]|régularise[zr]|réactive[zr])[^.]{0,30}(?:compte|paiement|données|informations|identité|adresse|dossier)"),
+    package: W("(?:colis|envoi|commande|livraison)[^.]{0,60}(?:en attente|retenu|bloqué|n'a pas pu être livré|adresse incomplète|frais|en souffrance|retourné)|frais de (?:réexpédition|livraison|douane) (?:de|impayés)|frais de douane"),
+    toll: W("(?:péage|amende|contravention|infraction|stationnement)[^.]{0,40}(?:impayée?|en attente|majorée|à régler|payer|solde)|antai"),
+    gov: W("impôts|trésor public|dgfip|ameli|assurance maladie|caf|ants|police|gendarmerie|tribunal|huissier|douanes?|préfecture|france travail|arc canada"),
+    threat: W("arrestation|mandat d'arrêt|poursuites? judiciaires?|plainte|procès|prison|expulsion|majoration|pénalités?|casier judiciaire|saisie"),
+    prize: W("vous avez gagné|tu as gagné|gagnant|félicitations[^.]{0,40}(?:sélectionné|gagné|choisi)|loterie|tirage au sort|héritage|réclamez votre (?:prix|cadeau|gain)"),
+    job: W("travail à domicile|télétravail|gagnez \\d{3,}\\s?€?[^.]{0,20}(?:par jour|/jour|par semaine)|sans expérience[^.]{0,40}(?:€|par jour)|nous vous enverrons un chèque|acheter (?:votre |le )?matériel|tâches?[^.]{0,40}commission"),
+    family: W("(?:coucou|salut|bonjour) (?:maman|papa|mamie|papi)|c'est mon nouveau numéro|voici mon nouveau numéro|j'ai changé de numéro|j'ai perdu mon (?:téléphone|portable)|mon (?:téléphone|portable) est cassé|j'ai eu un accident"),
+    secret: W("ne (?:le )?dis (?:rien )?à personne|n'en parle[zs]? (?:à|pas)[^.]{0,25}(?:personne|banque|famille|papa|maman)|ne (?:dites|dis) rien à|garde[zr]? le secret|entre nous"),
+    techsupport: W("(?:virus|logiciel malveillant|piraté|compromis|infecté)[^.]{0,60}(?:appelez|contactez|support|technicien|assistance)"),
+    refund: W("(?:vous avez été débité|prélèvement de|facture|abonnement renouvelé|renouvellement automatique|remboursement)[^.]{0,80}(?:€|\\$|appelez|annuler)"),
+    invest: W("rendement garanti|gains garantis|profit garanti|investissement sans risque|doubler votre argent|\\d{2,3} ?% de (?:rendement|gain|profit)|plateforme d'investissement|opportunité d'investissement"),
+    wrongnumber: W("désolée?,? (?:mauvais numéro|je me suis trompée? de numéro)|(?:bonjour|salut)[,!\\s]+(?:c'est|vous êtes|tu es) [A-ZÉÈ][a-zéèêàç]+\\s?\\?"),
+    romance: W("(?:mon amour|mon cœur|ma chérie|mon chéri|ma puce)[^]{0,120}(?:argent|envoyer|payer|billet|visa|hôpital|douane)"),
+    generic: W("cher client|chère cliente|cher utilisateur|chère utilisatrice|madame, monsieur"),
+    callnow: W("(?:appelez|contactez|composez)[^.]{0,30}(?:0\\d(?:[\\s.-]?\\d{2}){4}|\\d{3}[\\s.-]\\d{3}[\\s.-]\\d{4})"),
+    money: W("(?:envoie|envoyez|vire|virez|prête|prêtez)[- ]?(?:moi )?[^.]{0,20}(?:€|\\$|£)\\s?\\d|\\d+\\s?€[^.]{0,20}(?:par virement|virement)|virement bancaire|envoie-moi de l'argent"),
+    fakecheck: W("(?:nous vous|on t'|je vous) enverr(?:ons|a|ai) un chèque|encaisse[zr]? le chèque|dépose[zr]? le chèque"),
+    remote: W("accès à distance|prise en main à distance|partage[zr]? (?:votre|ton) écran"),
+  };
+
+  // Chinese (Simplified and Traditional): no spaces between words, so no word boundaries
+  const Z = src => new RegExp(src, "iu");
+  const RULES_ZH = {
+    urgency: Z("紧急|緊急|立即|立刻|马上|馬上|(?:24|48|12)\\s?小时内|(?:24|48|12)\\s?小時內|最后通知|最後通知|最后机会|最後機會|尽快|盡快|今天(?:内|內)?过期|逾期"),
+    suspend: Z("(?:账户|帳戶|账号|帳號|银行卡|銀行卡|信用卡|微信|支付宝|支付寶)[^。]{0,20}(?:冻结|凍結|封停|停用|暂停|暫停|限制|注销|註銷|异常|異常)"),
+    giftcard: Z("礼品卡|禮品卡|购物卡|購物卡|充值卡|点卡|點卡|比特币|比特幣|加密货币|加密貨幣|虚拟币|虛擬幣|usdt|泰达币|泰達幣|西联汇款|西聯匯款"),
+    p2p: Z("(?:微信|支付宝|支付寶|zelle|venmo)[^。]{0,20}(?:转账|轉賬|轉帳|付款|汇款|匯款)|扫码(?:付款|转账)|掃碼(?:付款|轉帳)"),
+    creds: Z("验证码|驗證碼|密码|密碼|银行卡号|銀行卡號|身份证号|身份證號|支付密码|支付密碼|安全码|安全碼|cvv"),
+    "link-verify": Z("点击(?:链接|此处|下方)|點擊(?:鏈接|連結|此處)|(?:验证|驗證|更新|核实|核實|确认|確認|激活)[^。]{0,15}(?:账户|帳戶|信息|資訊|资料|資料|身份|地址)"),
+    package: Z("(?:包裹|快递|快遞|订单|訂單|邮件|郵件)[^。]{0,30}(?:滞留|滯留|扣留|无法(?:投递|派送)|無法(?:投遞|派送)|地址不全|地址不完整|退回|异常|異常)|清关费|清關費|关税|關稅"),
+    toll: Z("(?:通行费|通行費|过路费|過路費|罚款|罰款|罚单|罰單|违章|違章)[^。]{0,20}(?:未缴|未繳|逾期|缴纳|繳納|支付|欠费|欠費)"),
+    gov: Z("公安局|公安|警察|警方|检察院|檢察院|法院|大使馆|大使館|领事馆|領事館|海关|海關|移民局|税务局|稅務局|国税局|國稅局|社保"),
+    threat: Z("逮捕|通缉|通緝|拘留|起诉|起訴|立案|洗钱|洗錢|坐牢|遣返|驱逐出境|驅逐出境|罚金|罰金|涉嫌"),
+    prize: Z("恭喜(?:您|你)?(?:中奖|中獎|获得|獲得)|中奖|中獎|抽奖|抽獎|彩票|遗产|遺產|领取(?:奖品|奖金)|領取(?:獎品|獎金)"),
+    job: Z("刷单|刷單|兼职[^。]{0,20}(?:日赚|日賺|日结|日結|佣金)|兼職[^。]{0,20}(?:日賺|日結|佣金)|在家(?:工作|赚钱|賺錢)|点赞(?:赚钱|返利)|點讚(?:賺錢|返利)|日赚\\s?\\d{3,}|日賺\\s?\\d{3,}|做任务[^。]{0,20}佣金|做任務[^。]{0,20}佣金"),
+    family: Z("(?:妈|媽|爸|奶奶|爷爷|爺爺)[，,!！\\s]*(?:我|这是|這是)[^。]{0,10}(?:新号码|新號碼|换号|換號)|这是我的新号码|這是我的新號碼|我换号了|我換號了|手机(?:丢|坏)了|手機(?:丟|壞)了|出车祸|出車禍"),
+    secret: Z("不要告诉|不要告訴|别告诉|別告訴|保密|不要跟(?:任何人|家人|银行|銀行)说"),
+    techsupport: Z("(?:病毒|木马|木馬|被黑|被入侵|中毒)[^。]{0,30}(?:致电|致電|联系|聯繫|客服|技术支持|技術支援)"),
+    refund: Z("(?:退款|理赔|理賠|扣费|扣費|自动续费|自動續費|会员到期|會員到期)[^。]{0,40}(?:联系|聯繫|客服|致电|致電|取消|关闭|關閉)"),
+    invest: Z("稳赚|穩賺|保本|高回报|高回報|零风险|零風險|保证收益|保證收益|内幕消息|內幕消息|带单|帶單|导师|導師|投资群|投資群|\\d{2,3}\\s?%\\s?(?:收益|回报|回報)"),
+    wrongnumber: Z("(?:你好|您好)[，,]?\\s?(?:是|请问是|請問是)[^。？?]{1,6}(?:吗|嗎)[？?]|不好意思[，,]?发错了|不好意思[，,]?發錯了"),
+    romance: Z("(?:亲爱的|親愛的|宝贝|寶貝)[^]{0,80}(?:钱|錢|转账|轉帳|机票|機票|签证|簽證|医院|醫院|海关|海關)"),
+    generic: Z("尊敬的(?:客户|用户|會員|会员|客戶|用戶)"),
+    callnow: Z("(?:致电|致電|拨打|撥打|联系|聯繫)[^。]{0,15}\\d{3,4}[\\s-]?\\d{3,4}[\\s-]?\\d{3,4}"),
+    money: Z("(?:转|轉|打|借)[^。]{0,6}(?:\\d+|[一二三四五六七八九十百千万萬]+)\\s?(?:元|块|塊|美元|万|萬)|给我转钱|給我轉錢|借我(?:点|點)?钱|借我(?:點)?錢"),
+    fakecheck: Z("(?:寄|给你|給你)[^。]{0,6}支票[^。]{0,30}(?:购买|購買|转|轉|设备|設備)"),
+    remote: Z("远程(?:控制|协助)|遠端(?:控制|協助)|屏幕共享|螢幕分享|共享屏幕|向日葵|todesk"),
+  };
+  const RULES_INTL = [RULES_ES, RULES_PT, RULES_FR, RULES_ZH];
+  const TASK_SCAM = /\b(tasks?|missions?)\b.{0,40}\b(commission|recharge|top[- ]?up)\b|\b(commission|comissão|commissions?)\b.{0,40}\b(tasks?|tarefas?|tâches?)\b|\btarefas?\b.{0,40}\bcomissão\b|\btâches?\b.{0,40}\bcommission\b|curtir vídeos|刷单|刷單|返佣|做任务|做任務|点赞赚钱|點讚賺錢/iu;
+
   const SAFE_HINTS = [
     // softer signals that reduce false alarms on ordinary messages
     /\b(unsubscribe|view in browser|privacy policy)\b/i,
@@ -197,14 +284,19 @@
   function analyzeText(text) {
     const t = String(text || "");
     const flags = [];
-    for (const [id, w, title, why, rx] of RULES) if (rx.test(t) || (RULES_ES[id] && RULES_ES[id].test(t))) flags.push({id, w, title, why});
+    for (const [id, w, title, why, rx] of RULES) if (rx.test(t) || RULES_INTL.some(L => L[id] && L[id].test(t))) flags.push({id, w, title, why});
     const drop = id => { const i = flags.findIndex(f => f.id === id); if (i >= 0) flags.splice(i, 1); };
     // a code being delivered to you is normal; someone asking you to share it is the danger
     const delivered = /\b(your|the)\b.{0,30}\b(code|password|passcode|otp)\b.{0,15}\bis:?\s*[A-Z0-9-]{4,10}\b/i.test(t) ||
-      W("(?:tu|su|el) (?:código|clave|contraseña)[^.]{0,25}(?:es|:)\\s*[A-Z0-9-]{4,10}").test(t);
+      W("(?:tu|su|el) (?:código|clave|contraseña)[^.]{0,25}(?:es|:)\\s*[A-Z0-9-]{4,10}").test(t) ||
+      W("(?:seu|o) (?:código|token)[^.]{0,25}(?:é|:)\\s*[A-Z0-9-]{4,10}|(?:votre|ton|le) code[^.]{0,25}(?:est|:)\\s*[A-Z0-9-]{4,10}").test(t) ||
+      Z("(?:验证码|驗證碼)(?:为|為|是|：|:)\\s*[A-Z0-9]{4,8}").test(t);
     const asks = /(?<!\b(?:don'?t|do not|never|not to)\s)\b(send|share|give|provide|tell|reply with|read (me|out)|forward)\b.{0,30}\b(code|password|pin|passcode|otp|details)\b/i.test(t) ||
       /\b(code|password|passcode|otp)\b.{0,60}(?<!\b(?:don'?t|do not|never|not to)\s)\b(send|forward|text|share|read) (it|that|them)\b/i.test(t) || /\bsent (you )?(a|the|my) code (to you )?by mistake\b/i.test(t) ||
-      W("(?<!no )(?<!nunca )(?:envíame|envíamelo|mándame|mándamelo|reenvíame|reenvíamelo|compárteme|dime|dígame|léeme|pásame)[^.]{0,30}(?:código|clave|contraseña|pin)|te (?:envié|mandé) un código por error|(?:código|clave)[^.]{0,60}(?<!no )(?:reenvíamelo|envíamelo|mándamelo|pásamelo)").test(t);
+      W("(?<!no )(?<!nunca )(?:envíame|envíamelo|mándame|mándamelo|reenvíame|reenvíamelo|compárteme|dime|dígame|léeme|pásame)[^.]{0,30}(?:código|clave|contraseña|pin)|te (?:envié|mandé) un código por error|(?:código|clave)[^.]{0,60}(?<!no )(?:reenvíamelo|envíamelo|mándamelo|pásamelo)").test(t) ||
+      W("(?<!não )(?<!nunca )(?:me (?:envia|manda|passa|fala|diz)|me envie|me passe|me diga|reenvie)[^.]{0,30}(?:código|senha|token)|te mandei um código por engano|enviei um código (?:para você )?por engano").test(t) ||
+      W("(?<!ne )(?:envoie|envoyez|renvoie|renvoyez|donne|donnez|dis|dites|transmets|transmettez|communiquez)[- ]?(?:moi|-moi)?[^.]{0,30}(?:le |ce |du )?(?:code|mot de passe)|(?:je t'ai|je vous ai) envoyé un code par erreur").test(t) ||
+      Z("(?:把|将|將)?(?:验证码|驗證碼)[^。]{0,10}(?:发给|發給|告诉|告訴|报给|報給|转发|轉發)(?:我|我们|我們)|(?:发|發|告诉|告訴)(?:我|一下)[^。]{0,6}(?:验证码|驗證碼)|验证码发错了|驗證碼發錯了").test(t);
     if (asks) flags.push({id: "sharecode", w: 5, title: "Asks you to share a code or password",
       why: "Anyone asking you to read out or send back a code is trying to get into your account. 'I sent you a code by mistake' is a well-known trick.", });
     if (delivered && !asks) { drop("creds"); if (/\bexpires? in \d+ ?(min|minutes|mins)\b/i.test(t)) drop("urgency"); }
@@ -216,6 +308,8 @@
     const has = id => flags.some(f => f.id === id);
     if (links.length && (has("urgency") || has("suspend") || has("package") || has("toll"))) score += 2;
     if (has("gov") && (has("giftcard") || has("threat"))) score += 3;
+    // "task" job scams: paid to like videos or rate products, then asked to top up
+    if (has("job") && TASK_SCAM.test(t)) score += 4;
     if (SAFE_HINTS.some(r => r.test(t)) && score < 5) score = Math.max(0, score - 1);
     const level = !t.trim() ? "empty" : score >= 7 ? "high" : score >= 3 ? "medium" : "low";
     return {score, level, flags, links};
@@ -295,6 +389,6 @@
     return {type, name, size: bytes.length, findings, verdict, exif};
   }
 
-  const api = {analyzeText, analyzeImage, checkLink, findLinks, registrable, RULES, RULES_ES};
+  const api = {analyzeText, analyzeImage, checkLink, findLinks, registrable, RULES, RULES_ES, RULES_PT, RULES_FR, RULES_ZH};
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.IsItReal = api;
 })(typeof window !== "undefined" ? window : globalThis);
