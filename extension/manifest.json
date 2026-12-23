@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Is it real? Scam & phishing checker",
   "short_name": "Is it real?",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Warns you before you open a look-alike or scam link, and checks any text, link or image for scam and AI red flags. Runs on your device.",
   "permissions": ["contextMenus", "storage"],
   "background": {"service_worker": "background.js"},

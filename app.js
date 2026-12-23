@@ -17,6 +17,7 @@ const EN = {
   imgUnk: ["We can't tell if this is real or AI", "AI apps and cameras hide a tag inside the picture file. This one has none, which is normal for pictures saved from websites, social media or chats. So it could be either: try the steps below."],
   inside: "Technical details", whereFrom: "How to find out",
   tips: ["<b>Search for the picture</b> to see where it first appeared:<br><a class=\"pill\" href=\"https://lens.google.com/\" target=\"_blank\" rel=\"noopener\">Google Lens</a><a class=\"pill\" href=\"https://tineye.com/\" target=\"_blank\" rel=\"noopener\">TinEye</a><br>If it first showed up on an AI art page, or only on accounts that never say where it came from, be suspicious.", "<b>Ask where it came from.</b> Someone who really took the photo can usually show other shots from the same moment.", "<b>Look closely</b> at hands, eyes, text, edges and backgrounds for melted or impossible details. Newer AI pictures often look perfect, so looking fine proves nothing.", "<b>Is it news?</b> Check whether trusted news sites show the same picture."],
+  copied: "Picture copied. On the Google Lens or TinEye page, press Ctrl+V (on a phone: long-press and Paste) to search for it.", noCopy: "Couldn't copy the picture. On the Google Lens or TinEye page, upload it instead.",
   chooseAnother: "choose another", imgAlt: "Image being checked",
   thinking: "Thinking…", rate: "Too many requests right now. Try again in a minute.", notGranted: "Second opinions aren't available here.",
   askFail: "Couldn't get a second opinion. The checks above still apply.",
@@ -111,7 +112,12 @@ function showImage(res) {
   const [title, sub] = T(k);
   $("verdict").className = "verdict " + cls;
   $("v-title").textContent = title; $("v-sub").textContent = sub; meter(n);
-  const steps = `<h2>${esc(T("whereFrom"))}</h2><ol class="steps">${T("tips").map(t => `<li>${t}</li>`).join("")}</ol>`;
+  const tips = T("tips").slice(), src = lastImage?.srcUrl;
+  tips[0] = src
+    ? tips[0].replace('href="https://lens.google.com/"', `href="https://lens.google.com/uploadbyurl?url=${encodeURIComponent(src)}"`)
+             .replace('href="https://tineye.com/"', `href="https://tineye.com/search?url=${encodeURIComponent(src)}"`)
+    : tips[0].replace(/class="pill"/g, 'class="pill" data-copy="1"') + `<span class="mu copynote" hidden></span>`;
+  const steps = `<h2>${esc(T("whereFrom"))}</h2><ol class="steps">${tips.map(t => `<li>${t}</li>`).join("")}</ol>`;
   const tech = `<details class="tech"><summary>${esc(T("inside"))}</summary>` + res.findings.map(f => {
       const x = I ? I.imgText(lang, f) : f;
       return `<div class="flag"><b>${esc(x.title)}</b><span>${esc(x.why)}</span></div>`;
@@ -121,16 +127,31 @@ function showImage(res) {
 }
 
 function setDropPreview() {
-  $("drop-inner").innerHTML = `<img alt="${esc(T("imgAlt"))}" src="${lastImage.url}"><div class="mu" style="font-size:14px;margin-top:6px">${esc(lastImage.file.name)} · ${esc(T("chooseAnother"))}</div>`;
+  $("drop-inner").innerHTML = `<img alt="${esc(T("imgAlt"))}" src="${lastImage.url}"><div class="mu" style="font-size:14px;margin-top:6px">${esc(lastImage.file ? lastImage.file.name : lastImage.srcUrl.split("/").pop().split("?")[0])} · ${esc(T("chooseAnother"))}</div>`;
 }
 
-async function onFile(f) {
+// a picture dragged from a web page also carries its web address, which reverse search can use directly
+function dropUrl(dt) {
+  const fromHtml = ((dt.getData("text/html") || "").match(/<img[^>]+src=["'](https?:[^"']+)/i) || [])[1];
+  const fromList = (dt.getData("text/uri-list") || "").split(/\r?\n/).find(x => /^https?:\/\//i.test(x));
+  return (fromHtml || fromList || "").replace(/&amp;/g, "&");
+}
+async function onFile(f, srcUrl = "") {
+  if (!f && srcUrl) {
+    // dragged from a page without a file: try to fetch it (works when the site allows it)
+    try { const b = await (await fetch(srcUrl)).blob(); if (b.type.startsWith("image/")) f = new File([b], srcUrl.split("/").pop().split("?")[0] || "image", {type: b.type}); } catch (e) {}
+    if (!f) {
+      if (lastImage?.url?.startsWith("blob:")) URL.revokeObjectURL(lastImage.url);
+      lastImage = {file: null, srcUrl, url: srcUrl, res: {type: "web", size: 0, verdict: "unknown", findings: [{kind: "none", id: "none", title: "No information inside this file", why: "Most social media and messaging apps strip this data, so this proves nothing either way.", vars: {}}]}};
+      setDropPreview(); showImage(lastImage.res); return;
+    }
+  }
   if (!f || !f.type.startsWith("image/")) { reset(T("notImage"), T("notImageSub")); return; }
   const buf = await f.arrayBuffer();
   const res = IsItReal.analyzeImage(buf, f.name);
   const url = URL.createObjectURL(f);
-  if (lastImage) URL.revokeObjectURL(lastImage.url);
-  lastImage = {file: f, res, url};
+  if (lastImage?.url?.startsWith("blob:")) URL.revokeObjectURL(lastImage.url);
+  lastImage = {file: f, res, url, srcUrl};
   setDropPreview();
   showImage(res);
 }
@@ -146,7 +167,23 @@ $("drop").addEventListener("click", () => $("file").click());
 $("drop").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); $("file").click(); } });
 $("file").addEventListener("change", e => onFile(e.target.files[0]));
 $("drop").addEventListener("dragover", e => e.preventDefault());
-$("drop").addEventListener("drop", e => { e.preventDefault(); onFile(e.dataTransfer.files[0]); });
+$("drop").addEventListener("drop", e => { e.preventDefault(); setMode("img"); onFile(e.dataTransfer.files[0], dropUrl(e.dataTransfer)); });
+// no web address: copy the picture so it can be pasted into Google Lens or TinEye
+async function pngOf(file) {
+  if (file.type === "image/png") return file;
+  const bmp = await createImageBitmap(file), c = document.createElement("canvas");
+  c.width = bmp.width; c.height = bmp.height; c.getContext("2d").drawImage(bmp, 0, 0);
+  return new Promise(r => c.toBlob(r, "image/png"));
+}
+$("details").addEventListener("click", e => {
+  const a = e.target.closest("a[data-copy]");
+  if (!a || !lastImage?.file) return;
+  const note = $("details").querySelector(".copynote");
+  const say = k => { if (note) { note.hidden = false; note.textContent = " " + T(k); } };
+  try {
+    navigator.clipboard.write([new ClipboardItem({"image/png": pngOf(lastImage.file)})]).then(() => say("copied"), () => say("noCopy"));
+  } catch (err) { say("noCopy"); }
+});
 document.addEventListener("paste", e => {
   const f = [...(e.clipboardData?.files || [])].find(x => x.type.startsWith("image/"));
   if (f) { setMode("img"); onFile(f); }
