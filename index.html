@@ -32,7 +32,7 @@ textarea{width:100%;min-height:230px;font:inherit;font-size:16px;padding:14px;bo
 .ex button{min-height:38px;padding:4px 12px;font-size:14px}
 .result{background:var(--panel);border-radius:16px;padding:20px}
 .verdict{border-radius:12px;padding:16px 18px;color:#fff;background:#6b7078}
-.verdict.high{background:var(--hi)}.verdict.medium{background:var(--med)}.verdict.low{background:var(--low)}
+.verdict.unsure{background:#3d5a80}.verdict.unsure .meter{display:none}.verdict.high{background:var(--hi)}.verdict.medium{background:var(--med)}.verdict.low{background:var(--low)}
 .verdict .big{font-size:clamp(28px,4.4vw,40px);line-height:1.05;font-weight:700;display:block}
 .verdict p{margin:6px 0 0}
 .meter{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:12px}
@@ -49,6 +49,9 @@ h2{font-size:22px;margin:22px 0 8px}
 .goes mark{background:var(--hl);color:inherit;font-weight:700;padding:0 4px;border-radius:3px;overflow-wrap:anywhere}
 ol,ul{padding-left:1.25em}li{margin:5px 0}
 .mu{color:var(--mu)}
+a.pill{display:inline-block;margin:8px 8px 4px 0;padding:8px 16px;border-radius:999px;background:var(--btn);color:var(--btnink);font-weight:600;text-decoration:none}
+.steps{padding-left:1.3em}.steps li{margin:0 0 12px}
+details.tech{margin-top:14px;border-top:1px solid var(--ln);padding-top:10px}details.tech summary{cursor:pointer;font-weight:600;min-height:32px}
 .second{margin-top:18px;border-top:1px solid var(--ln);padding-top:14px}
 .answer{white-space:pre-wrap;background:var(--bg);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;margin-top:10px}
 .lower{max-width:1240px;margin:0 auto;display:grid;gap:22px;grid-template-columns:minmax(0,1fr);padding-bottom:36px}
@@ -88,7 +91,7 @@ code{overflow-wrap:anywhere}
     </div>
     <div id="pane-img" hidden>
       <div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose or drop an image" data-i18n-aria="dropAria">
-        <div id="drop-inner"><b data-i18n="dropTitle">Choose or drop a photo</b><br><span class="mu" data-i18n="dropSub">JPEG, PNG, WebP. Use the original file if you can; screenshots and social media copies lose their labels.</span></div>
+        <div id="drop-inner"><b data-i18n="dropTitle">Choose or drop a photo</b><br><span class="mu" data-i18n="dropSub">Works best with the original file, saved straight from the camera or the AI app. Pictures from websites and chats often can't be judged.</span></div>
       </div>
       <input id="file" type="file" accept="image/*" hidden>
     </div>

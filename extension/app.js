@@ -12,14 +12,11 @@ const EN = {
   low: ["No common scam signs found", "That isn't proof it's safe. If it's unexpected or asks for money or codes, still check first."],
   redFlags: "Red flags", links: "Links", goesTo: "Really goes to:", realOf: "a real address of",
   noLinkProblems: "No problems spotted in the address itself.", nothing: "Nothing matched the scam patterns this checker knows.",
-  imgAi: ["Labelled as AI-made or AI-edited", "The file itself says AI was used. Treat it as not a real photo."],
-  imgCam: ["Has camera details or Content Credentials", "A good sign, but labels can be copied or faked. Check where it came from."],
-  imgUnk: ["Can't tell from the file", "No AI labels or camera details. That's normal for images from social media, and proves nothing either way."],
-  inside: "What's inside the file", whereFrom: "Check where it came from",
-  tips: ["Do a reverse image search to find older copies or the original: <a href=\"https://tineye.com/\">TinEye</a> or <a href=\"https://lens.google/\">Google Lens</a>.",
-    "Content Credentials can be checked at <a href=\"https://contentcredentials.org/verify\">contentcredentials.org/verify</a>.",
-    "Look closely at hands, text, ears, jewellery, reflections and backgrounds, but newer AI images often pass this test.",
-    "Is it news? See if trusted outlets are reporting the same thing."],
+  imgAi: ["This picture says it was made with AI", "The file carries a tag from the AI app that made or changed it. Treat it as not a real photo."],
+  imgCam: ["This picture has real camera info", "It was probably taken with a camera or phone. These tags can be faked, so if it matters, still check where it came from below."],
+  imgUnk: ["We can't tell if this is real or AI", "AI apps and cameras hide a tag inside the picture file. This one has none, which is normal for pictures saved from websites, social media or chats. So it could be either: try the steps below."],
+  inside: "Technical details", whereFrom: "How to find out",
+  tips: ["<b>Search for the picture</b> to see where it first appeared:<br><a class=\"pill\" href=\"https://lens.google.com/\" target=\"_blank\" rel=\"noopener\">Google Lens</a><a class=\"pill\" href=\"https://tineye.com/\" target=\"_blank\" rel=\"noopener\">TinEye</a><br>If it first showed up on an AI art page, or only on accounts that never say where it came from, be suspicious.", "<b>Ask where it came from.</b> Someone who really took the photo can usually show other shots from the same moment.", "<b>Look closely</b> at hands, eyes, text, edges and backgrounds for melted or impossible details. Newer AI pictures often look perfect, so looking fine proves nothing.", "<b>Is it news?</b> Check whether trusted news sites show the same picture."],
   chooseAnother: "choose another", imgAlt: "Image being checked",
   thinking: "Thinking…", rate: "Too many requests right now. Try again in a minute.", notGranted: "Second opinions aren't available here.",
   askFail: "Couldn't get a second opinion. The checks above still apply.",
@@ -110,16 +107,16 @@ function showText() {
 }
 
 function showImage(res) {
-  const [k, n, cls] = {ai: ["imgAi", 3, "high"], camera: ["imgCam", 1, "low"], unknown: ["imgUnk", 2, "medium"]}[res.verdict];
+  const [k, n, cls] = {ai: ["imgAi", 3, "high"], camera: ["imgCam", 1, "low"], unknown: ["imgUnk", 0, "unsure"]}[res.verdict];
   const [title, sub] = T(k);
   $("verdict").className = "verdict " + cls;
   $("v-title").textContent = title; $("v-sub").textContent = sub; meter(n);
-  $("details").innerHTML = `<h2>${esc(T("inside"))}</h2>` + res.findings.map(f => {
+  const steps = `<h2>${esc(T("whereFrom"))}</h2><ol class="steps">${T("tips").map(t => `<li>${t}</li>`).join("")}</ol>`;
+  const tech = `<details class="tech"><summary>${esc(T("inside"))}</summary>` + res.findings.map(f => {
       const x = I ? I.imgText(lang, f) : f;
       return `<div class="flag"><b>${esc(x.title)}</b><span>${esc(x.why)}</span></div>`;
-    }).join("") +
-    `<h2>${esc(T("whereFrom"))}</h2><ul>${T("tips").map(t => `<li>${t}</li>`).join("")}</ul>
-    <p class="mu" style="font-size:14px">${esc(res.type)} · ${(res.size / 1024).toFixed(0)} KB</p>`;
+    }).join("") + `<p class="mu" style="font-size:14px">${esc(res.type)} · ${(res.size / 1024).toFixed(0)} KB</p></details>`;
+  $("details").innerHTML = steps + tech;
   secondReady();
 }
 
